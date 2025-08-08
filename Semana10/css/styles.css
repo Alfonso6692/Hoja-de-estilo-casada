@@ -1,0 +1,285 @@
+/* Estilos compilados desde LESS - Demostración de Flexbox y Transiciones Hover */
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+/* Layout principal con Flexbox */
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.header h1 {
+    color: #4682b4;
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 300;
+}
+
+/* Animación de rebote para el cuadrado */
+@keyframes rebote {
+
+        
+    /*
+    0% {
+        transform: translateY(0);
+    }
+    25% {
+        transform: translateY(-50px);
+    
+    50% {
+        transform: translateY(-100px);
+    }*/
+    75% {
+        transform: translateY(-25px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.caja {
+    width: 100px;
+    height: 100px;
+    background-color: #4682b4;
+    margin: 20px auto;
+    border-radius: 8px;
+    animation: rebote 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+@media (min-width: 768px) {
+    .content {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.text-section {
+    flex: 1;
+}
+
+.text-section .description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #666666;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .text-section .description {
+        text-align: left;
+        padding-right: 40px;
+    }
+}
+
+.button-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .button-section {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Estilos de botones base */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease-in-out;
+    transform: scale(1);
+}
+
+.btn:focus {
+    outline: 2px solid #191970;
+    outline-offset: 2px;
+}
+
+/* Botón principal */
+.btn--primary {
+    background-color: #4682b4;
+    color: white;
+}
+
+.btn--primary:hover {
+    background-color: #2e5a7a;
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 15px rgba(70, 130, 180, 0.3);
+}
+
+.btn--primary:active {
+    transform: scale(0.98);
+}
+
+/* Botón secundario */
+.btn--secondary {
+    background-color: #87ceeb;
+    color: #333;
+    border: 2px solid #4682b4;
+}
+
+.btn--secondary:hover {
+    background-color: #4682b4;
+    color: white;
+    border-color: #3c6ca6;
+    transform: translateX(5px);
+}
+
+/* Botón de acento con gradiente y efecto shimmer */
+.btn--accent {
+    background: linear-gradient(45deg, #191970, #4682b4);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn--accent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease-in-out;
+}
+
+.btn--accent:hover::before {
+    left: 100%;
+}
+
+.btn--accent:hover {
+    transform: rotateX(5deg) rotateY(5deg);
+    box-shadow: 0 10px 20px rgba(25, 25, 112, 0.4);
+}
+
+.demo-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+    margin-top: auto;
+}
+
+.demo-info p {
+    color: #999999;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Animación pulse para efectos adicionales */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(70, 130, 180, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(70, 130, 180, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(70, 130, 180, 0);
+    }
+}
+
+/* Respeto a preferencias de movimiento reducido 
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+*/
+/* Responsive adicional para móviles pequeños */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .content {
+        gap: 30px;
+    }
+}
+.card {
+    background-color: lightseagreen;
+    border-radius: 10px;
+    /*box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);*/
+    margin: 50px auto;
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    line-height: 150px;
+    padding: 50px;
+    opacity: 0;
+    text-align: center;
+    transition: aparecer 2s ease forwards /* Aplica la animación de aparición */;
+    animation: transform 0.3s ease;
+}
+.card:hover {
+    transform: scale(1.05);
+    /*box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    cursor: pointer;*/
+}
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
